@@ -1,34 +1,291 @@
+/* Kumiko（組子） — 和の木工幾何学と静かな秩序 */
+
+/* ==========================================================================
+   1. 共通トークン（タイポグラフィ・形状・ナビゲーション・タブ）
+   ========================================================================== */
+
 body {
-	--radius-s: 0px;
-	--radius-m: 0px;
-	--radius-l: 0px;
-	--input-radius: 0px;
-	--tab-radius-active: 0px;
-	--checkbox-radius: 0px;
-	--toggle-radius: 0px;
-	--toggle-thumb-radius: 0px;
-	--slider-thumb-radius: 0px;
+	/* 角丸（組子の端正さとコールアウトの柔らかさの調和） */
+	--radius-s: 6px;
+	--radius-m: 10px;
+	--radius-l: 14px;
+	--input-radius: 8px;
+	--tab-radius-active: 8px;
+	--checkbox-radius: 4px;
+
+	/* 日本語環境を保護するタイポグラフィと行間 */
+	--line-height-normal: 1.75;
+	--bold-weight: 700;
+	--h1-font: "Shippori Mincho", "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", serif, var(--default-font), system-ui, sans-serif;
+	--h2-font: "Shippori Mincho", "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", serif, var(--default-font), system-ui, sans-serif;
+	--h1-weight: 700;
+	--h2-weight: 700;
+	--h3-weight: 600;
+	--h4-weight: 600;
+	--h5-weight: 600;
+	--h6-weight: 600;
+
+	/* コールアウト・タグ・引用の形状 */
+	--callout-radius: 14px;
+	--callout-padding: 12px 16px;
+	--tag-radius: 999px;
+	--tag-padding-x: 0.65em;
+	--tag-padding-y: 0.18em;
+	--blockquote-border-thickness: 3px;
+
+	/* ナビゲーション・タブ共通 */
+	--nav-item-color: var(--text-muted);
+	--nav-item-color-hover: var(--text-normal);
+	--nav-item-background-hover: var(--background-modifier-hover);
+	--nav-item-weight-active: 600;
+	--tab-background-active: var(--background-primary);
+	--tab-text-color: var(--text-muted);
+	--tab-text-color-focused-active: var(--text-normal);
+	--tab-outline-color: var(--background-modifier-border);
 }
 
-.workspace-tab-header.is-active::before, .workspace-tab-header.is-active::after {
-	display: none;
+/* ==========================================================================
+   2. ダークテーマ（黒檀・白木・青磁）
+   ========================================================================== */
+
+.theme-dark {
+	/* 背景 */
+	--background-primary: #1d1a16;
+	--background-primary-alt: #171411;
+	--background-secondary: #171411;
+	--background-secondary-alt: #171411;
+
+	/* モディファイア・境界線 */
+	--background-modifier-border: #312b24;
+	--background-modifier-border-hover: #453c32;
+	--background-modifier-border-focus: #8fcbb4;
+	--background-modifier-hover: #8fcbb41a;
+	--background-modifier-active-hover: #8fcbb429;
+
+	/* テキスト */
+	--text-normal: #e0d8c9;
+	--text-muted: #a39784;
+	--text-faint: #7d7363;
+	--text-accent: #8fcbb4;
+	--text-accent-hover: #a8d9c6;
+	--text-on-accent: #171411;
+	--text-selection: #8fcbb440;
+	--text-highlight-bg: #e0b67933;
+
+	/* インタラクティブ */
+	--interactive-normal: #25211c;
+	--interactive-hover: #312b24;
+	--interactive-accent: #8fcbb4;
+	--interactive-accent-hover: #a5d7c4;
+
+	/* 見出し H1〜H6 */
+	--h1-color: #f2e8d4;
+	--h2-color: #e0b679;
+	--h3-color: #d6ccb8;
+	--h4-color: #8fcbb4;
+	--h5-color: #c2b6a1;
+	--h6-color: #a39784;
+
+	/* リンク */
+	--link-color: #8fcbb4;
+	--link-color-hover: #a8d9c6;
+	--link-external-color: #8fcbb4;
+	--link-external-color-hover: #a8d9c6;
+
+	/* タグ */
+	--tag-color: #8fcbb4;
+	--tag-color-hover: #a8d9c6;
+	--tag-background: #22302a;
+	--tag-background-hover: #2b3d35;
+
+	/* 引用 */
+	--blockquote-border-color: #e0b679;
+	--blockquote-background-color: #17141180;
+
+	/* チェックボックス */
+	--checkbox-color: #8fcbb4;
+	--checkbox-color-hover: #a5d7c4;
+	--checkbox-marker-color: #171411;
+	--checkbox-border-color: #7d7363;
+
+	/* 表・水平線 */
+	--table-border-color: #312b24;
+	--table-header-background: #171411;
+	--table-header-background-hover: #24201a;
+	--table-header-color: #f2e8d4;
+	--table-background: #1d1a16e6;
+	--hr-color: #312b24;
+
+	/* コード（和色シンタックス配色） */
+	--code-background: #171411;
+	--code-normal: #e0d8c9;
+	--code-keyword: #d0a8e0;
+	--code-string: #bcd08a;
+	--code-function: #95bde0;
+	--code-comment: #8a7f6e;
+	--code-operator: #e0b679;
+	--code-value: #f0a77a;
+
+	/* ナビゲーション・タブのアクティブ状態 */
+	--nav-item-color-active: #8fcbb4;
+	--nav-item-background-active: #8fcbb424;
+	--tab-text-color-focused-active-current: #8fcbb4;
+
+	/* 組子の麻の葉 SVG パターン（40px × 69.28px） */
+	--kumiko-asanoha: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2269.28%22%20viewBox%3D%220%200%2040%2069.28%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e0b679%22%20stroke-opacity%3D%220.17%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%200H40M0%2034.64H40M0%2069.28H40M0%200L40%2069.28M40%200L0%2069.28M20%2011.55L0%200M20%2011.55L40%200M20%2011.55L20%2034.64M0%2023.09L0%200M0%2023.09L20%2034.64M0%2023.09L-20%2034.64M40%2023.09L40%200M40%2023.09L20%2034.64M40%2023.09L60%2034.64M20%2057.74L20%2034.64M20%2057.74L0%2069.28M20%2057.74L40%2069.28M0%2046.19L-20%2034.64M0%2046.19L20%2034.64M0%2046.19L0%2069.28M40%2046.19L20%2034.64M40%2046.19L60%2034.64M40%2046.19L40%2069.28%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 
-svg * {
-	stroke-linecap: square;
-	stroke-linejoin: miter;
-	rx: 0;
-	ry: 0;
+/* ==========================================================================
+   3. ライトテーマ（和紙・胡桃・深青磁）
+   ========================================================================== */
+
+.theme-light {
+	/* 背景 */
+	--background-primary: #f6f1e6;
+	--background-primary-alt: #ece3d0;
+	--background-secondary: #ece3d0;
+	--background-secondary-alt: #ece3d0;
+
+	/* モディファイア・境界線 */
+	--background-modifier-border: #d8c8a8;
+	--background-modifier-border-hover: #c5b38f;
+	--background-modifier-border-focus: #2c6650;
+	--background-modifier-hover: #2c665014;
+	--background-modifier-active-hover: #2c665024;
+
+	/* テキスト */
+	--text-normal: #312d26;
+	--text-muted: #675f52;
+	--text-faint: #8a8070;
+	--text-accent: #2c6650;
+	--text-accent-hover: #214f3e;
+	--text-on-accent: #f6f1e6;
+	--text-selection: #2c665033;
+	--text-highlight-bg: #e9c97a66;
+
+	/* インタラクティブ */
+	--interactive-normal: #e5dbc6;
+	--interactive-hover: #dcd0b6;
+	--interactive-accent: #2c6650;
+	--interactive-accent-hover: #235340;
+
+	/* 見出し H1〜H6 */
+	--h1-color: #24201a;
+	--h2-color: #7a4e1c;
+	--h3-color: #3b352c;
+	--h4-color: #2c6650;
+	--h5-color: #524a3e;
+	--h6-color: #675f52;
+
+	/* リンク */
+	--link-color: #2c6650;
+	--link-color-hover: #214f3e;
+	--link-external-color: #2c6650;
+	--link-external-color-hover: #214f3e;
+
+	/* タグ */
+	--tag-color: #2c6650;
+	--tag-color-hover: #214f3e;
+	--tag-background: #e3ecdf;
+	--tag-background-hover: #d4e3ce;
+
+	/* 引用 */
+	--blockquote-border-color: #7a4e1c;
+	--blockquote-background-color: #ece3d080;
+
+	/* チェックボックス */
+	--checkbox-color: #2c6650;
+	--checkbox-color-hover: #235340;
+	--checkbox-marker-color: #f6f1e6;
+	--checkbox-border-color: #8a8070;
+
+	/* 表・水平線 */
+	--table-border-color: #d8c8a8;
+	--table-header-background: #ece3d0;
+	--table-header-background-hover: #e3d8c1;
+	--table-header-color: #24201a;
+	--table-background: #f6f1e6e6;
+	--hr-color: #d8c8a8;
+
+	/* コード（和色シンタックス配色） */
+	--code-background: #ece3d0;
+	--code-normal: #312d26;
+	--code-keyword: #6b4a8e;
+	--code-string: #4a6214;
+	--code-function: #2c5a86;
+	--code-comment: #7a705e;
+	--code-operator: #7a4e1c;
+	--code-value: #9a4a10;
+
+	/* ナビゲーション・タブのアクティブ状態 */
+	--nav-item-color-active: #2c6650;
+	--nav-item-background-active: #2c66501f;
+	--tab-text-color-focused-active-current: #2c6650;
+
+	/* 組子の麻の葉 SVG パターン（40px × 69.28px） */
+	--kumiko-asanoha: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2269.28%22%20viewBox%3D%220%200%2040%2069.28%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a8875a%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%200H40M0%2034.64H40M0%2069.28H40M0%200L40%2069.28M40%200L0%2069.28M20%2011.55L0%200M20%2011.55L40%200M20%2011.55L20%2034.64M0%2023.09L0%200M0%2023.09L20%2034.64M0%2023.09L-20%2034.64M40%2023.09L40%200M40%2023.09L20%2034.64M40%2023.09L60%2034.64M20%2057.74L20%2034.64M20%2057.74L0%2069.28M20%2057.74L40%2069.28M0%2046.19L-20%2034.64M0%2046.19L20%2034.64M0%2046.19L0%2069.28M40%2046.19L20%2034.64M40%2046.19L60%2034.64M40%2046.19L40%2069.28%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 
-.menu {
-	padding: var(--size-2-1);
+/* ==========================================================================
+   4. コールアウト種別カラー（Obsidian 本体互換の RGB 3 数値指定）
+   ========================================================================== */
+
+.theme-dark .callout[data-callout="note"] {
+	--callout-color: 143, 203, 180;
 }
 
-.menu-item {
-	padding: var(--size-4-1) var(--size-4-2);
+.theme-dark .callout[data-callout="tip"] {
+	--callout-color: 188, 208, 138;
 }
 
-.menu-separator {
-	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
+.theme-dark .callout[data-callout="warning"] {
+	--callout-color: 240, 167, 122;
+}
+
+.theme-dark .callout[data-callout="question"] {
+	--callout-color: 208, 168, 224;
+}
+
+.theme-light .callout[data-callout="note"] {
+	--callout-color: 44, 102, 80;
+	--callout-title-color: #2a614c;
+}
+
+.theme-light .callout[data-callout="tip"] {
+	--callout-color: 74, 98, 20;
+}
+
+.theme-light .callout[data-callout="warning"] {
+	--callout-color: 154, 74, 16;
+	--callout-title-color: #92460f;
+}
+
+.theme-light .callout[data-callout="question"] {
+	--callout-color: 107, 74, 142;
+}
+
+/* ==========================================================================
+   5. 最小限の部品装飾（本文領域限定・両ビュー対応）
+   ========================================================================== */
+
+/* 組子の麻の葉文様をノート本文領域のみにうすく敷く */
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-reading-view .markdown-preview-view {
+	background-image: var(--kumiko-asanoha);
+	background-size: 40px 69.28px;
+	background-attachment: local;
+}
+
+/* Bases 表には背景文様を透けさせない */
+.bases-view {
+	background-color: var(--background-primary);
+	background-image: none;
+}
+
+/* H2 見出しの下線（Reading View / Live Preview 両対応） */
+.markdown-rendered h2,
+/* stylelint-disable-next-line selector-class-pattern */
+.HyperMD-header-2 {
+	border-bottom: 1px solid var(--background-modifier-border);
+	padding-bottom: 4px;
 }
